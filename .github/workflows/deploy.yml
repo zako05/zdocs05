@@ -36,6 +36,8 @@ jobs:
         run: npm ci
 
       - name: Build with VitePress
+        env:
+          VITE_CHECKLIST_API_URL: ${{ vars.VITE_CHECKLIST_API_URL }}
         run: npm run docs:build
 
       - name: Upload artifact

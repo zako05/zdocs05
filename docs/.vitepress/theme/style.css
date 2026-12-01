@@ -137,3 +137,119 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+
+/**
+ * Interactive Markdown Checklists & Cloud Sync Bar
+ * -------------------------------------------------------------------------- */
+
+.vp-doc ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.vp-doc ul.contains-task-list ul.contains-task-list {
+  padding-left: 1.5rem;
+}
+
+.vp-doc li.task-list-item {
+  position: relative;
+}
+
+.vp-doc input.zdocs-task-checkbox {
+  appearance: auto;
+  accent-color: var(--vp-c-brand-1);
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: -0.15rem;
+  cursor: pointer;
+}
+
+.vp-doc li.task-list-item.is-checked > p,
+.vp-doc li.task-list-item.is-checked > a {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.zdocs-checklist-bar {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.zdocs-checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.zdocs-checklist-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.zdocs-sync-badge {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+
+.zdocs-sync-badge.is-synced {
+  background-color: var(--vp-c-tip-soft);
+  color: var(--vp-c-tip-1);
+}
+
+.zdocs-sync-badge.is-error {
+  background-color: var(--vp-c-danger-soft);
+  color: var(--vp-c-danger-1);
+}
+
+.zdocs-checklist-btn {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.zdocs-checklist-btn:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.zdocs-checklist-btn.is-danger:hover:not(:disabled) {
+  border-color: var(--vp-c-danger-1);
+  color: var(--vp-c-danger-1);
+}
+
+.zdocs-checklist-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zdocs-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--vp-c-divider);
+  overflow: hidden;
+}
+
+.zdocs-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--vp-c-brand-1);
+  transition: width 0.2s ease;
+}

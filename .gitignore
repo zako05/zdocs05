@@ -6,3 +6,7 @@ tags
 node_modules
 docs/.vitepress/cache
 docs/.vitepress/dist
+# cloudflare worker & local env
+.wrangler
+.dev.vars
+.env.local
