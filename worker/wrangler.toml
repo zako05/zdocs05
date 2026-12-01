@@ -1,0 +1,12 @@
+name = "zdocs05-checklist-sync"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Comma-separated list of origins allowed to call this Worker
+ALLOWED_ORIGINS = "https://zako05.dev,http://localhost:5173,http://localhost:4173"
+
+# Run `npx wrangler kv namespace create CHECKLIST_KV` and paste the returned `id` below
+[[kv_namespaces]]
+binding = "CHECKLIST_KV"
+id = "1d72150b94c84319b3e46458f4a5acfc"

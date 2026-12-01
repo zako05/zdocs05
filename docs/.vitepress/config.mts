@@ -1,10 +1,16 @@
 import { defineConfig } from 'vitepress'
+import { taskListsPlugin } from './markdown/taskLists'
 
 export default defineConfig({
   title: "ZDocs05",
   description: "Things worth remembering",
   cleanUrls: true,
   base: '/docs/',
+  markdown: {
+    config: (md) => {
+      md.use(taskListsPlugin)
+    },
+  },
   themeConfig: {
     search: { provider: 'local' },
 
@@ -33,10 +39,35 @@ export default defineConfig({
           ],
         },
         { text: 'CI: GitHub Actions', collapsed: true, items: [] },
-        { text: 'JavaScript', collapsed: true, items: [] },
-        { text: 'TypeScript', collapsed: true, items: [] },
+        {
+          text: 'JavaScript',
+          collapsed: true,
+          items: [
+            { text: 'Hydration & Race Conditions', link: '/notes/javascript/hydration' },
+            { text: 'Shadow DOM', link: '/notes/javascript/shadow-dom' },
+            { text: 'Vite 8 & Rolldown', link: '/notes/javascript/vite-rolldown' },
+            { text: 'esbuild vs SWC', link: '/notes/javascript/esbuild-vs-swc' },
+            { text: 'Biome', link: '/notes/javascript/biome' },
+            { text: 'TanStack Ecosystem', link: '/notes/javascript/tanstack' },
+          ],
+        },
+        {
+          text: 'TypeScript',
+          collapsed: true,
+          items: [
+            { text: 'tsc CLI (tsc --noEmit)', link: '/notes/typescript/tsc-cli' },
+            { text: 'Zod & Valibot', link: '/notes/typescript/zod-and-valibot' },
+          ],
+        },
         { text: 'Python', collapsed: true, items: [] },
-        { text: 'Playwright', collapsed: true, items: [] },
+        {
+          text: 'Playwright',
+          collapsed: true,
+          items: [
+            { text: 'Open Shadow DOM Piercing', link: '/notes/playwright/shadow-dom-piercing' },
+            { text: 'Class Fields vs Parameter Properties', link: '/notes/playwright/page-object-constructors' },
+          ],
+        },
         {
           text: 'Vim',
           collapsed: true,
@@ -56,7 +87,10 @@ export default defineConfig({
       '/learn/': [
         {
           text: "Learn",
-          items: [{ text: 'Overview', link: '/learn/' }],
+          items: [
+            { text: 'Overview', link: '/learn/' },
+            { text: 'Mock Service Worker (MSW)', link: '/learn/msw' },
+          ],
         }
       ],
       '/projects/': [
