@@ -29,6 +29,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { text: 'GitHub Merge Queue', link: '/notes/git/github-merge-queue' },
+            { text: 'Git Worktree', link: '/notes/git/git-worktree' },
           ],
         },
         { text: 'CI: GitHub Actions', collapsed: true, items: [] },
@@ -36,6 +37,14 @@ export default defineConfig({
         { text: 'TypeScript', collapsed: true, items: [] },
         { text: 'Python', collapsed: true, items: [] },
         { text: 'Playwright', collapsed: true, items: [] },
+        {
+          text: 'Vim',
+          collapsed: true,
+          items: [
+            { text: 'vim-test', link: '/notes/vim/vim-test' },
+            { text: 'vimux', link: '/notes/vim/vimux' },
+          ],
+        },
         { text: 'AI', collapsed: true, items: [] },
       ],
       '/cheatsheets/': [
