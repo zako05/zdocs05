@@ -90,6 +90,7 @@ export default defineConfig({
           items: [
             { text: 'Overview', link: '/learn/' },
             { text: 'Mock Service Worker (MSW)', link: '/learn/msw' },
+            { text: 'HackerRank: JS Intermediate', link: '/learn/hackerrank' },
           ],
         }
       ],
