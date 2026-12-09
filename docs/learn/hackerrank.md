@@ -13,7 +13,7 @@ description: 8-week HackerRank JavaScript Intermediate & Data Structures/Algorit
 ---
 
 ## Setup & Practice Repo
-> **[HKR Algorithms (`hkr-algorithms`)](https://github.com/zako05/hkr-algorithms)** · [Live Side-by-Side Viewer](https://zako05.dev/hkr-algorithms/)
+> **[HKR Algorithms (`hkr-algorithms`)](https://github.com/zako05/hkr-algorithms)** · [Live Side-by-Side Viewer ↗](https://zako05.github.io/hkr-algorithms/)
 
 - [ ] Refresh memory on the existing repo structure and exercises
 - [ ] Check out the Markdown format — decide whether to continue there or track everything here in `zdocs05`
