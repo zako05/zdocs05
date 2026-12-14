@@ -14,16 +14,48 @@ description: Comprehensive 6-section TypeScript study plan for SDETs with self-c
 
 ---
 
+## How to Approach This Track
+
+### Should You Create a Practice Repo? **Yes — Start One (`ts-sdet-lab`)**
+
+Don't just read these guides passively — TypeScript only clicks when you fight the compiler, inspect hover types in your IDE, and fix real red squiggles. Use a **3-tool practice setup**:
+
+| Tool | Role in This Track | Best For |
+| :--- | :--- | :--- |
+| **1. Your Own `ts-sdet-lab` Repo** *(Recommended Core)* | A single local Git repo (optionally pushed to GitHub) with `typescript`, `tsx`, `vitest`, `zod`, and `@playwright/test`. Follow [0.6 Practice Workspace (`ts-sdet-lab`)](/learn/typescript/00-prerequisites/06-practice-workspace) to scaffold it in 3 minutes. | **All Sections (1–6)**: typing along with topic examples, running hands-on exercises, writing `@ts-expect-error` type tests, and building all 6 Section Capstones (commit after each section as a progress log/portfolio). |
+| **2. Free Total TypeScript Companion Repos** *(Optional Extra Reps)* | Official interactive CLI exercises (`npm run exercise`) listed at the [bottom of this page](#official-companion-repositories-free). | **Sections 1, 2, and 6**: extra muscle-memory drills on basics, error solving, Zod, and React + TS. |
+| **3. [TypeScript Playground](https://www.typescriptlang.org/play)** *(Quick Scratchpad)* | Zero-setup browser editor with instant hover types and shareable URLs. | **Sections 3–5**: quick 60-second experiments with conditional types, mapped types, template literals, and generics. |
+
+> **What about Section 6 (React + TS)?** You can either add Vite + React + React Testing Library into a `react-lab/` folder inside `ts-sdet-lab`, or spin up a small companion `ts-react-lab` repo when you reach Section 6.
+
+### The 5-Step Learning Loop (Per Topic & Section)
+
+1. **Set up `ts-sdet-lab` once** — Complete [Section 0](/learn/typescript/00-prerequisites/) first (or jump straight to [0.6 Practice Workspace](/learn/typescript/00-prerequisites/06-practice-workspace) if you already know modern JS & Node). Keep `npm run typecheck:watch` and `npm run test:watch` open in split terminals while you study.
+2. **Read & type along actively** — For each topic, read the guide and write the examples into `ts-sdet-lab` (`src/s0X-*/` or `scripts/playground.ts`). Hover over inferred types in VS Code / Neovim (`K`) to verify your mental model matches the compiler's.
+3. **Solve the Hands-on Exercise before peeking** — Attempt every topic's exercise first, then verify it with `npx tsc --noEmit && npx vitest run` (including negative `// @ts-expect-error` checks) before expanding the `Solution` block.
+4. **Test your recall at the end of each section** — Work through the section's `tests-and-qa.md` page without looking back at the notes. Revisit any topic where you hesitated.
+5. **Build the Section Capstone & commit** — Implement the section's capstone project in `ts-sdet-lab` with **zero `any` and zero `@ts-ignore`**, pass `npm run verify`, and make a Git commit (e.g., `feat: complete section 1 capstone`).
+
+### Practical Rules of Thumb
+
+- **Pace yourself (1–2 topics per session)**: Sections 1–2 move quickly; Sections 3–5 (type-level programming & generics) sink in much better with shorter sessions and spaced repetition than marathon reading.
+- **Read errors bottom-up**: When `tsc` prints a wall of text, start from the last line (the specific mismatch) and work upward.
+- **Use `@ts-expect-error` to prove safety**: In TypeScript, proving what *fails* to compile is just as important as proving what compiles. If a type test doesn't reject bad input, the type isn't strict enough.
+
+---
+
 ## 0. Prerequisites & Environment Setup
 
-Before starting Section 1, verify these foundations so you don't get bogged down by tooling or JS fundamentals:
+> **Section Hub**: [0. Prerequisites & Environment Setup](/learn/typescript/00-prerequisites/)
 
-- [ ] **Modern JavaScript (ES2022+)** — `async`/`await`, `Promise.all`/`allSettled`, destructuring, spread/rest, `Map`/`Set`, ES Modules (`import`/`export`), and classes *(refresher: [HackerRank JS Intermediate](/learn/hackerrank))*
-- [ ] **Node.js (v22+ LTS) & Package Manager (`pnpm` / `npm`)** — running scripts, `package.json`, and `tsx` for instant TS script execution
-- [ ] **IDE Setup (VS Code / Neovim + `ts_ls`)** — inline type hovers, Go to Definition, Rename Symbol, and [Total TypeScript VS Code Extension](https://marketplace.visualstudio.com/items?itemName=mattpocock.ts-error-translator) for human-readable error translation
-- [ ] **Compiler Basics** — understand why Playwright/Vitest/Vite strip types without checking them, and how to run [`tsc --noEmit`](/notes/typescript/tsc-cli) as a CI gate
-- [ ] **Strict `tsconfig.json` Baseline** — enable `"strict": true` and `"noUncheckedIndexedAccess": true` in your practice repo
-- [ ] **Practice Workspace** — create a local `ts-sdet-lab` repo with `typescript`, `vitest`, `zod`, and `@playwright/test` so you can run all topic exercises and section capstones with `npx tsc --noEmit && npx vitest run`
+Before starting Section 1, verify these foundations so you don't get bogged down by tooling or JS fundamentals — each item links to a self-contained guide with explanations and examples:
+
+- [ ] [0.1 Modern JavaScript (ES2022+)](/learn/typescript/00-prerequisites/01-modern-javascript) — `async`/`await`, `Promise.all`/`allSettled`, destructuring, spread/rest, `Map`/`Set`, ES Modules (`import`/`export`), and classes *(refresher: [HackerRank JS Intermediate](/learn/hackerrank))*
+- [ ] [0.2 Node.js (v22+ LTS) & Package Managers (`pnpm` / `npm`)](/learn/typescript/00-prerequisites/02-nodejs-and-package-managers) — running scripts, `package.json`, and `tsx` for instant TS script execution
+- [ ] [0.3 IDE Setup (VS Code / Neovim + `ts_ls`)](/learn/typescript/00-prerequisites/03-ide-setup) — inline type hovers, Go to Definition, Rename Symbol, and [Total TypeScript VS Code Extension](https://marketplace.visualstudio.com/items?itemName=mattpocock.ts-error-translator) for human-readable error translation
+- [ ] [0.4 Compiler Basics (`tsc --noEmit` & Transpilers)](/learn/typescript/00-prerequisites/04-compiler-basics) — understand why Playwright/Vitest/Vite strip types without checking them, and how to run [`tsc --noEmit`](/notes/typescript/tsc-cli) as a CI gate
+- [ ] [0.5 Strict `tsconfig.json` Baseline](/learn/typescript/00-prerequisites/05-strict-tsconfig-baseline) — enable `"strict": true` and `"noUncheckedIndexedAccess": true` in your practice repo
+- [ ] [0.6 Practice Workspace (`ts-sdet-lab`)](/learn/typescript/00-prerequisites/06-practice-workspace) — create a local `ts-sdet-lab` repo with `typescript`, `vitest`, `zod`, and `@playwright/test` so you can run all topic exercises and section capstones with `npx tsc --noEmit && npx vitest run`
 
 ---
 
@@ -31,6 +63,7 @@ Before starting Section 1, verify these foundations so you don't get bogged down
 
 | Section | Focus | Topics | Overview & Capstone | Topic Tests & Q&A |
 | :--- | :--- | :---: | :--- | :--- |
+| **Section 0** | Prerequisites & Environment Setup | 6 | [0. Prerequisites & Setup](/learn/typescript/00-prerequisites/) | — |
 | **Section 1** | Foundations, Debugging & Pro Essentials | 11 | [1. Foundations & Pro Essentials](/learn/typescript/01-pro-essentials/) | [Section 1 Q&A](/learn/typescript/01-pro-essentials/tests-and-qa) |
 | **Section 2** | Runtime Validation & API Contracts (Zod) | 5 | [2. Runtime Validation (Zod)](/learn/typescript/02-runtime-validation-zod/) | [Section 2 Q&A](/learn/typescript/02-runtime-validation-zod/tests-and-qa) |
 | **Section 3** | Type-Level Programming | 7 | [3. Type Transformations](/learn/typescript/03-type-transformations/) | [Section 3 Q&A](/learn/typescript/03-type-transformations/tests-and-qa) |

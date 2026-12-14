@@ -102,6 +102,19 @@ export default defineConfig({
           items: [
             { text: 'Overview & Study Plan', link: '/learn/typescript/' },
             {
+              text: '0. Prerequisites & Setup',
+              collapsed: true,
+              link: '/learn/typescript/00-prerequisites/',
+              items: [
+                { text: '0.1 Modern JavaScript (ES2022+)', link: '/learn/typescript/00-prerequisites/01-modern-javascript' },
+                { text: '0.2 Node.js & Package Managers', link: '/learn/typescript/00-prerequisites/02-nodejs-and-package-managers' },
+                { text: '0.3 IDE Setup (VS Code / Neovim)', link: '/learn/typescript/00-prerequisites/03-ide-setup' },
+                { text: '0.4 Compiler Basics (tsc --noEmit)', link: '/learn/typescript/00-prerequisites/04-compiler-basics' },
+                { text: '0.5 Strict tsconfig.json Baseline', link: '/learn/typescript/00-prerequisites/05-strict-tsconfig-baseline' },
+                { text: '0.6 Practice Workspace (ts-sdet-lab)', link: '/learn/typescript/00-prerequisites/06-practice-workspace' },
+              ],
+            },
+            {
               text: '1. Foundations & Pro Essentials',
               collapsed: true,
               link: '/learn/typescript/01-pro-essentials/',
